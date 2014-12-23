@@ -89,7 +89,30 @@ Let's look at all configuration items and there parameters:
     - FolderForTemporaryStore - folder for files on disk;
     - MaxFileSize - maximum size of single temporary file;
     - InnerWriter - single child writer (any real writer or wrapper);
-
+- Group wrapper - allow to group writers:
+    - InnerWriters - any number of child writers and wrappers;
+- Empty writer - fake writer (not write to any logger storage);
+- Console writer - write logs messages to standard Console:
+    - Level - minimal level of logs writed by this writer;
+    - Template - log message pattern string;
+- File writer - write logs to text files:
+    - Level - minimal level of logs writed by this writer;
+    - Template - log message pattern string;
+    - FileNameTemplate - pattern string for file names (each log message can be written to separate log file according to fileNameTemplate);
+    - IsNeedFileRotate - enable file rotation;
+    - Encoding - encoding of text file;
+- Pipe writer - send logs to Pipe server:
+    - Level - minimal level of logs writed by this writer;
+    - ServerName - address of server;
+    - PipeName - unique name of pipe channel;
+- Network writer - send logs to network WCF service:
+    - Level - minimal level of logs writed by this writer;
+    - ServerAddress - address of server (ip or host name);
+    - Port - service TCP port;
+- Database writer - write logs to MS SQL Server database:
+    - Level - minimal level of logs writed by this writer;
+    - ConnectionString - connection string to your database;
+    - StoredProcedureName - name of stored procedure that adds log to your tables.
 
 
 

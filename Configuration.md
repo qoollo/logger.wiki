@@ -1,7 +1,7 @@
 Logger configuration
 ======
 
-## Configuration technics
+## Configuration approaches
 
 There's 2 way to configure logger:
 - from App.config,
@@ -122,5 +122,35 @@ Let's look at all configuration items and there parameters:
 
 ## Log message pattern string format
 
+Sample pattern:
+```
+"{DateTime}. {Level}. \n At {StackSource}.{Class}::{Method}.\n Message: {Message}. {Exception, prefix = '\n Exception: ', valueOnNull=''}\n\n"
+```
 
+
+As you can see it supports:
+- Plain text;
+- {Predefined substitution tokens};
+- \n - new line special symbol.
+
+The list of substitution tokens:
+- {Level} - importance level of this message;
+- {DateTime, format = yyyy} - date and time when log message was created (supports format string);
+- {Message} - log message;
+- {Exception} - description of exception if it was passed with this log message;
+- {Method} - method from which the log message was created;
+- {Class} - class from which the log message was created;
+- {Namespace} - namespace where the {Class} is placed;
+- {Assembly} - assembly from which the log message was created;
+- {ProcessId} - PID of process created this log message;
+- {ProcessName} - name of process created this log message;
+- {MachineName} - name of the machine form which current log message was received;
+- {StackSource} - names of every stacked logger combined to single string;
+- {Context} - special information in log message.
+
+
+All tokens support prefixes, suffixes and special value for Null: 
+```
+{Token, prefix = '', suffix = '', valueOnNull = ''}
+```
 

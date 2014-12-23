@@ -73,7 +73,7 @@ To create logger from source code you simply call 'Qoollo.Logger.CreateLogger(..
 
 ## Configuration parameters
 
-Let's look at all configuration items and there parameters:
+Let's look at configuration items and their parameters:
 - **Root logger configuration** (LoggerConfiguration):
     - Level - minimal logging level for messages (supported levels: TRACE, DEBUG, INFO, WARN, ERROR, FATAL);
     - IsEnabled - is writing logs to targets enabled;
@@ -93,14 +93,14 @@ Let's look at all configuration items and there parameters:
     - Group wrapper - allow to group writers:
         - InnerWriters - any number of child writers and wrappers;
 - **Writers**:
-    - Empty writer - fake writer (not write to any logger storage);
-    - Console writer - write logs messages to standard Console:
+    - Empty writer - fake writer (not write to any storage);
+    - Console writer - write log messages to standard Console:
         - Level - minimal level of logs writed by this writer;
         - Template - log message pattern string;
     - File writer - write logs to text files:
         - Level - minimal level of logs writed by this writer;
         - Template - log message pattern string;
-        - FileNameTemplate - pattern string for file names (each log message can be written to separate log file according to fileNameTemplate);
+        - FileNameTemplate - pattern string for file names (each log message can be written to separate log file according to FileNameTemplate);
         - IsNeedFileRotate - enable file rotation;
         - Encoding - encoding of text file;
     - Pipe writer - send logs to Pipe server:

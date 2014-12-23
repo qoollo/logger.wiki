@@ -63,9 +63,39 @@ Sample App.config:
 
 To create logger from App.config you simply call 'Qoollo.Logger.CreateLoggerFromAppConfig(...)'.
 
-## Source code
+### Source code
 
 To configurate logger from source you can use configuration classes from namespace 'Qoollo.Logger.Configuration'. The root configuration class is 'LoggerConfiguration'. You can add any child writers and wrappers to this main configuration object.
 
 
 To create logger from source code you simply call 'Qoollo.Logger.CreateLogger(...)'.
+
+
+## Configuration parameters
+
+Let's look at all configuration items and there parameters:
+- Root logger configuration (LoggerConfiguration):
+    - Level - minimal logging level for messages (supported levels: TRACE, DEBUG, INFO, WARN, ERROR, FATAL);
+    - IsEnabled - is writing logs to targets enabled;
+    - IsStackTraceEnabled - allow to extract additional information (Assembly and Type) from StackTrace;
+    - Writer - single child writer (any real writer or wrapper);
+- Async queue wrapper - async logs writing:
+    - MaxQueueSize - maximum size of queue;
+    - IsDiscardExcess - if queue is overflowed the new messages will be dropped (true) or main thread will be blocked (false);
+    - InnerWriter - single child writer (any real writer or wrapper);
+- Async reliable queue wrapper - async logs writing with temporary storage of logs on disk to prevent losses:
+    - MaxQueueSize - maximum size of queue;
+    - IsDiscardExcess - if queue is overflowed the new messages will be dropped (true) or main thread will be blocked (false);
+    - FolderForTemporaryStore - folder for files on disk;
+    - MaxFileSize - maximum size of single temporary file;
+    - InnerWriter - single child writer (any real writer or wrapper);
+
+
+
+
+
+
+## Log message pattern string format
+
+
+

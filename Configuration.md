@@ -1,14 +1,16 @@
 Logger configuration
 ======
 
+## Configuration technics
+
 There's 2 way to configure logger:
 - from App.config,
 - from source code.
 
-## App.config
+### App.config
 
-To configure logger from App.config you should place the logger configuration section with name 'LoggerConfigurationSection'.
-This section can also be placed inside any section group.
+First of all you should put the logger configuration section to your App.config (or Web.config). Standard name for this section is 'LoggerConfigurationSection'.
+The section can also be placed inside any section group you want.
 To enable IntelliSense you can add XSD schema to you project (as file or from NuGet packet).
 
 Sample App.config:
@@ -58,3 +60,12 @@ Sample App.config:
   
 </configuration>
 ```
+
+To create logger from App.config you simply call 'Qoollo.Logger.CreateLoggerFromAppConfig(...)'.
+
+## Source code
+
+To configurate logger from source you can use configuration classes from namespace 'Qoollo.Logger.Configuration'. The root configuration class is 'LoggerConfiguration'. You can add any child writers and wrappers to this main configuration object.
+
+
+To create logger from source code you simply call 'Qoollo.Logger.CreateLogger(...)'.

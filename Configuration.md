@@ -65,7 +65,7 @@ To create logger from App.config you simply call 'Qoollo.Logger.CreateLoggerFrom
 
 ### Source code
 
-To configurate logger from source you can use configuration classes from namespace 'Qoollo.Logger.Configuration'. The root configuration class is 'LoggerConfiguration'. You can add any child writers and wrappers to this main configuration object.
+To configure logger from source you can use configuration classes from namespace 'Qoollo.Logger.Configuration'. The root configuration class is 'LoggerConfiguration'. You can add any child writers and wrappers to this main configuration object.
 
 
 To create logger from source code you simply call 'Qoollo.Logger.CreateLogger(...)'.
@@ -80,10 +80,10 @@ Let's look at configuration items and their parameters:
     - IsStackTraceEnabled - allow to extract additional information (Assembly and Type) from StackTrace;
     - Writer - single child writer (any real writer or wrapper);
 - **Wrappers**:
-    - Async queue wrapper - async logs writing:
+    - Async queue wrapper - write log messages in separate thread (queue is used to transfer messages to that thread):
        - MaxQueueSize - maximum size of queue;
        - IsDiscardExcess - if queue is overflowed the new messages will be dropped (true) or main thread will be blocked (false);
-       - InnerWriter - single child writer (any real writer or wrapper);
+       - InnerWriter - child writer (any real writer or wrapper);
     - Async reliable queue wrapper - async logs writing with temporary storage of logs on disk to prevent losses:
         - MaxQueueSize - maximum size of queue;
         - IsDiscardExcess - if queue is overflowed the new messages will be dropped (true) or main thread will be blocked (false);
@@ -92,6 +92,10 @@ Let's look at configuration items and their parameters:
         - InnerWriter - single child writer (any real writer or wrapper);
     - Group wrapper - allow to group writers:
         - InnerWriters - any number of child writers and wrappers;
+    - Pattern matching wrapper - allows to route log messages between targets by simple pattern matching:
+        - Pattern - template string for pattern;
+        - MatchWriters - dictionary with matching string as key and log target (any wrapper or writer) as value;
+        - DefaultWriter - writer/wrapper that is used when matching not found;
 - **Writers**:
     - Empty writer - fake writer (not write to any storage);
     - Console writer - write log messages to standard Console:
@@ -131,7 +135,7 @@ Sample pattern:
 As you can see it supports:
 - Plain text;
 - {Predefined substitution tokens};
-- \n - new line special symbol.
+- \n - new line.
 
 The list of substitution tokens:
 - {Level} - importance level of this message;

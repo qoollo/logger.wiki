@@ -113,4 +113,4 @@ To simplify the initialization of stacked loggers you can use the 'Qoollo.Logger
 ```C#
 Qoollo.Logger.Initialization.Initializer.InitializeLoggerInAssembly(logger, typeof(<any public type in dependent assembly>).Assembly);
 ```
-It search all classes in supplied assembly inherited from 'Qoollo.Logger.Logger' and call their initialization method (method tagged with 'Qoollo.Logger.LoggerWrapperInitializationMethod' attribute).
+It scans the supplied assembly for classes inherited from 'Qoollo.Logger.Logger' and call their initialization method (method tagged with 'Qoollo.Logger.LoggerWrapperInitializationMethod' attribute).

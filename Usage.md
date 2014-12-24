@@ -76,37 +76,37 @@ It is a good practice to create separate logger singleton in every assembly. Thi
 
 Here is the sample of such singleton:
 ```C#
+/// <summary>
+/// Local assembly logger
+/// </summary>
+internal class Logger : Qoollo.Logger.Logger
+{
+    private static Logger _instance = new Logger(Qoollo.Logger.LogLevel.FullLog, GetEmptyLogger());
     /// <summary>
-    /// Local assembly logger
+    /// Singleton instance
     /// </summary>
-    internal class Logger : Qoollo.Logger.Logger
+    public static Logger Instance
     {
-        private static Logger _instance = new Logger(Qoollo.Logger.LogLevel.FullLog, GetEmptyLogger());
-        /// <summary>
-        /// Singleton instance
-        /// </summary>
-        public static Logger Instance
-        {
-            get { return _instance; }
-        }
-
-        /// <summary>
-        /// Logger initialization method
-        /// </summary>
-        /// <param name="innerLogger">Parent logger</param>
-        [Qoollo.Logger.LoggerWrapperInitializationMethod]
-        public static void Init(Qoollo.Logger.ILogger innerLogger)
-        {
-            _instance = new Logger(innerLogger.Level, innerLogger);
-
-            //InitializeLoggerInAssembly(_instance, typeof(<any type in dependent assembly>).Assembly);
-        }
-
-        private Logger(Qoollo.Logger.LogLevel logLevel, Qoollo.Logger.ILogger innerLogger)
-            : base(logLevel, "Module name", innerLogger)
-        {
-        }
+        get { return _instance; }
     }
+
+    /// <summary>
+    /// Logger initialization method
+    /// </summary>
+    /// <param name="innerLogger">Parent logger</param>
+    [Qoollo.Logger.LoggerWrapperInitializationMethod]
+    public static void Init(Qoollo.Logger.ILogger innerLogger)
+    {
+        _instance = new Logger(innerLogger.Level, innerLogger);
+
+        //InitializeLoggerInAssembly(_instance, typeof(<any type in dependent assembly>).Assembly);
+    }
+
+    private Logger(Qoollo.Logger.LogLevel logLevel, Qoollo.Logger.ILogger innerLogger)
+        : base(logLevel, "Module name", innerLogger)
+    {
+    }
+}
 ```
 
 

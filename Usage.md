@@ -71,10 +71,10 @@ public class SampleClass
 
 
 ## Stacking loggers and automatic initialization
-It is a good practice to create separate logger singleton in every assembly. This reduces the level of coupling.
+It is a good practice to create separate logger singleton in every assembly. This reduces the level of coupling. With our logger you can stack that singletons (each logger will wrap the higher level logger).
 
 
-Here is the sample of such singleton:
+Here is the sample of Logger singleton:
 ```C#
 /// <summary>
 /// Local assembly logger
@@ -109,4 +109,8 @@ internal class Logger : Qoollo.Logger.Logger
 }
 ```
 
-
+To simplify the initialization of stacked loggers you can use the 'Qoollo.Logger.Initialization.Initializer' class:
+```C#
+Qoollo.Logger.Initialization.Initializer.InitializeLoggerInAssembly(logger, typeof(<any public type in dependent assembly>).Assembly);
+```
+It search all classes in supplied assembly inherited from 'Qoollo.Logger.Logger' and call their initialization method (method tagged with 'Qoollo.Logger.LoggerWrapperInitializationMethod' attribute).

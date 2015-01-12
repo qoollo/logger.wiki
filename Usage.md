@@ -55,8 +55,8 @@ public class SampleClass
 }
 ```
 
-
-Per class logger creation (in this mode 'Class', 'Namespace' and 'Assembly' parameters added to log messages):
+### Per class logger
+In this mode 'Class', 'Namespace' and 'Assembly' parameters added to log messages from current type:
 ```C#
 public class SampleClass
 {

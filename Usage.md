@@ -25,30 +25,32 @@ Commonly used methods:
 ```C#
 public class SampleClass
 {
+    private static readonly Logger _logger = LoggerDefault.Instance.GetThisClassLogger();
+
     public void SampleMethod()
     {
         try
         {
             // One can check is required log level enabled
-            if (LoggerDefault.Instance.IsTraceEnabled)
+            if (_logger.IsTraceEnabled)
             {
                 // Simple trace message
-                LoggerDefault.Instance.Trace("Trace message"); 
+                _logger.Trace("Trace message"); 
             }
             // Formatted message at Trace level (formatting supported for any LogLevel)
-            LoggerDefault.Instance.TraceFormat("Trace message. Some value = {0}", -1);
+            _logger.TraceFormat("Trace message. Some value = {0}", -1);
             // Message with context 
-            LoggerDefault.Instance.Debug("Debug message", "context");
-            LoggerDefault.Instance.Info("Info message");
-            LoggerDefault.Instance.Warn("Warn message");
-            LoggerDefault.Instance.Error("Error message");
+            _logger.Debug("Debug message", "context");
+            _logger.Info("Info message");
+            _logger.Warn("Warn message");
+            _logger.Error("Error message");
             // Passing LogLevel as parameter
-            LoggerDefault.Instance.Log(LogLevel.Info, "Log message");
+            _logger.Log(LogLevel.Info, "Log message");
         }
         catch (Exception ex)
         {
             // Message with attached exception (exception can be attached at any LogLevel)
-            LoggerDefault.Instance.Fatal(ex, "Unhandled exception");
+            _logger.Fatal(ex, "Unhandled exception");
             throw;
         }
     }

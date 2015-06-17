@@ -25,15 +25,9 @@
 
 </configuration>
 ```
-- Load configuration on application start-up:
-```C#
-  Qoollo.Logger.LoggerDefault.LoadInstanceFromAppConfig();
-```
 - Use logger anywhere:
 ```C#
   Qoollo.Logger.LoggerDefault.Instance.Info("Hello world!");
-```
-- Don't forget to dispose logger when application is closing:
-```C#
-  Qoollo.Logger.LoggerDefault.ResetInstance();
+    // or
+  Qoollo.Logger.LoggerStatic.Info("Hello world!");  
 ```

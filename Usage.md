@@ -25,7 +25,7 @@ Commonly used methods:
 ```C#
 public class SampleClass
 {
-    private static readonly Logger _logger = LoggerDefault.Instance.GetThisClassLogger();
+    private static readonly Logger _logger = LoggerStatic.GetThisClassLogger();
 
     public void SampleMethod()
     {

@@ -44,6 +44,10 @@ Sample App.config:
             <pipeWriter logLevel="DEBUG" pipeName="LogPipe" />
           </asyncReliableQueueWrapper>
 
+          <asyncReliableQueueWrapper folderForTemporaryStore="pipe_rel">
+            <logstashWriter logLevel="DEBUG" serverAddress="127.0.0.1" port="5001" />
+          </asyncReliableQueueWrapper>
+
           <patternMatchingWrapper pattern="{Level}">
             <match value="WARN">
               <fileWriter fileNameTemplate="logs/WarnOnly_{DateTime, format = yyyy-MM-dd}.log"/>
@@ -119,8 +123,10 @@ Let's look at configuration items and their parameters:
         - Level - minimal level of logs writed by this writer;
         - ConnectionString - connection string to your database;
         - StoredProcedureName - name of stored procedure that adds log to your tables.
-
-
+    - Logstash writer - send logs to Logstash through TCP with JSON encoding:
+        - Level - minimal level of logs writed by this writer;
+        - ServerAddress - address of Logstash server (ip or host name);
+        - Port - logstash server TCP port;
 
 
 
@@ -150,7 +156,10 @@ The list of substitution tokens:
 - {ProcessName} - name of process created this log message;
 - {MachineName} - name of the machine form which current log message was received;
 - {StackSource} - names of every stacked logger combined to single string;
-- {Context} - special information in log message.
+- {Context} - special information in log message;
+- {MachineIp} - ip address of the machine form which current log message was received;
+- {StackSourceHead} - first element of StackSource;
+- {StackSourceTail} - last element of StackSource.
 
 
 All tokens support prefixes, suffixes and special value for Null: 

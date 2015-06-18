@@ -44,7 +44,7 @@ Sample App.config:
             <pipeWriter logLevel="DEBUG" pipeName="LogPipe" />
           </asyncReliableQueueWrapper>
 
-          <asyncReliableQueueWrapper folderForTemporaryStore="pipe_rel">
+          <asyncReliableQueueWrapper folderForTemporaryStore="logstash_rel">
             <logstashWriter logLevel="DEBUG" serverAddress="127.0.0.1" port="5001" />
           </asyncReliableQueueWrapper>
 
